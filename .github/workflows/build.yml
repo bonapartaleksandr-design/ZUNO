@@ -1,4 +1,4 @@
-name: Build ZUNO APK
+name: Build ZUNO v0.7 APK
 on:
   workflow_dispatch:
   push:
@@ -23,11 +23,11 @@ jobs:
         with:
           gradle-version: '8.9'
 
-      - run: unzip -o ZUNO_v06_Android.zip
+      - run: unzip -o ZUNO_v07_Android.zip
 
-      - run: gradle -p zuno assembleDebug --stacktrace
+      - run: gradle -p zuno07 assembleDebug --stacktrace
 
       - uses: actions/upload-artifact@v4
         with:
-          name: ZUNO-APK
-          path: zuno/app/build/outputs/apk/debug/*.apk
+          name: ZUNO-v07-APK
+          path: zuno07/app/build/outputs/apk/debug/*.apk
